@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇汐的个人说明书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green: #58CC02;
+  --green-dark: #46a302;
+  --blue: #1CB0F6;
+  --blue-dark: #1899d6;
+  --orange: #FF9600;
+  --orange-dark: #e08600;
+  --purple: #CE82FF;
+  --purple-dark: #b06edb;
+  --red: #FF4B4B;
+  --pink: #FF86D0;
+  --yellow: #FFC800;
+  --bg: #f7f7f7;
+  --card: #ffffff;
+  --text: #3c3c3c;
+  --text-light: #777;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --shadow: 0 4px 0;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'Nunito', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== Banner ===== */
+.banner {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.banner-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+/* ===== Mascot Floating ===== */
+.mascot-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 64px;
+  height: 64px;
+  z-index: 100;
+  animation: bounce 2s ease-in-out infinite;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15));
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===== Contact Dialog ===== */
+.contact-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.contact-overlay.show { display: flex; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.contact-dialog {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-bottom: 5px solid var(--green-dark);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  max-width: 320px;
+  width: 90%;
+  position: relative;
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.contact-dialog .dialog-mascot {
+  width: 60px;
+  margin: 0 auto 1rem;
+}
+
+.contact-dialog h3 {
+  font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.contact-dialog .phone-number {
+  font-family: 'Nunito', monospace;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: 0.05em;
+  margin: 0.8rem 0;
+}
+
+.contact-dialog .dialog-hint {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.contact-dialog .close-btn {
+  position: absolute;
+  top: 12px; right: 16px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid #e8e8e8;
+  background: var(--card);
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--text-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.contact-dialog .close-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 720px;
+  margin: -50px auto 3rem;
+  padding: 0 1.2rem;
+  position: relative;
+}
+
+/* ===== Profile Header ===== */
+.profile-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 5px solid var(--card);
+  box-shadow: 0 4px 0 var(--green-dark), 0 6px 20px rgba(0,0,0,0.1);
+  object-fit: cover;
+  object-position: center top;
+  background: var(--card);
+}
+
+.profile-name { padding-bottom: 0.6rem; }
+
+.profile-name h1 {
+  font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.profile-name .subtitle {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+/* ===== Section ===== */
+.section { margin-bottom: 2.5rem; }
+
+.section-title {
+  font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.section-title .icon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.section-title .icon-green { background: #e5f9d0; }
+.section-title .icon-blue { background: #d6f2ff; }
+.section-title .icon-orange { background: #fff0d6; }
+.section-title .icon-purple { background: #f3e5ff; }
+.section-title .icon-pink { background: #ffe5f5; }
+
+/* ===== Identity Cards ===== */
+.identity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.identity-list li {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding: 0.9rem 1.2rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 2px solid #e8e8e8;
+  border-bottom: 4px solid #e0e0e0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  font-weight: 500;
+}
+
+.identity-list li:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  border-bottom-color: var(--green-dark);
+}
+
+/* ===== Quote Block ===== */
+.quote-block {
+  background: linear-gradient(135deg, var(--purple), #a855f7);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  position: relative;
+  border-bottom: 5px solid var(--purple-dark);
+}
+
+.quote-block::before {
+  content: '✨';
+  position: absolute;
+  top: 15px; left: 20px;
+  font-size: 2rem;
+  opacity: 0.3;
+}
+
+.quote-block::after {
+  content: '💜';
+  position: absolute;
+  bottom: 15px; right: 20px;
+  font-size: 1.5rem;
+  opacity: 0.3;
+}
+
+.quote-block p {
+  font-size: 1.05rem;
+  line-height: 2;
+  font-weight: 600;
+}
+
+.quote-block .quote-source {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+/* ===== Fun Grid (Keywords) ===== */
+.fun-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.fun-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.2rem 0.8rem;
+  border: 2px solid #e8e8e8;
+  border-bottom: 4px solid #e0e0e0;
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+  cursor: default;
+}
+
+.fun-card:nth-child(1):hover { border-color: var(--green); border-bottom-color: var(--green-dark); }
+.fun-card:nth-child(2):hover { border-color: var(--blue); border-bottom-color: var(--blue-dark); }
+.fun-card:nth-child(3):hover { border-color: var(--orange); border-bottom-color: var(--orange-dark); }
+.fun-card:nth-child(4):hover { border-color: var(--purple); border-bottom-color: var(--purple-dark); }
+.fun-card:nth-child(5):hover { border-color: var(--pink); border-bottom-color: #db72b2; }
+.fun-card:nth-child(6):hover { border-color: var(--yellow); border-bottom-color: #d4a800; }
+
+.fun-card:hover { transform: translateY(-3px); }
+
+.fun-card .fun-emoji { font-size: 2rem; margin-bottom: 0.3rem; }
+.fun-card .fun-label { font-size: 0.72rem; color: var(--text-light); font-weight: 600; }
+.fun-card .fun-value { font-size: 0.92rem; font-weight: 800; margin-top: 0.15rem; }
+
+/* ===== Timeline ===== */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 6px; bottom: 6px;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--green), var(--blue), var(--orange));
+  border-radius: 4px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0.6rem 0 1.5rem 1.2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 1rem;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 4px solid var(--green);
+  box-shadow: 0 2px 0 var(--green-dark);
+}
+
+.timeline-item:nth-child(2)::before { border-color: var(--blue); box-shadow: 0 2px 0 var(--blue-dark); }
+.timeline-item:nth-child(3)::before { border-color: var(--orange); box-shadow: 0 2px 0 var(--orange-dark); }
+
+.timeline-date {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.timeline-item:nth-child(2) .timeline-date { color: var(--blue); }
+.timeline-item:nth-child(3) .timeline-date { color: var(--orange); }
+
+.timeline-role {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0.15rem 0;
+}
+
+.timeline-company {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.timeline-desc {
+  font-size: 0.82rem;
+  color: #999;
+  margin-top: 0.15rem;
+  font-weight: 500;
+}
+
+/* ===== Skill Tags ===== */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  background: var(--card);
+  border: 2px solid #e8e8e8;
+  border-bottom: 3px solid #e0e0e0;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: all 0.15s ease;
+  cursor: default;
+}
+
+.skill-tag:hover {
+  border-color: var(--blue);
+  color: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+.skill-tag.hot {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+  border-bottom-color: var(--green-dark);
+}
+
+.skill-tag.hot:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== Book Card ===== */
+.book-card {
+  display: flex;
+  gap: 1.3rem;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 2px solid #e8e8e8;
+  border-bottom: 4px solid #e0e0e0;
+  align-items: flex-start;
+}
+
+.book-cover {
+  width: 110px;
+  min-width: 110px;
+  height: 155px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.book-info h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.2rem; }
+.book-info .book-author { font-size: 0.82rem; color: var(--text-light); margin-bottom: 0.6rem; font-weight: 600; }
+.book-info .book-desc { font-size: 0.85rem; color: #555; line-height: 1.7; font-weight: 500; }
+.book-info .book-feeling { margin-top: 0.6rem; font-size: 0.82rem; color: var(--purple); font-weight: 700; }
+
+/* ===== Channel Card ===== */
+.channel-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  border: 2px solid #e8e8e8;
+  border-bottom: 5px solid var(--blue-dark);
+  margin: 1rem 0;
+}
+
+.channel-card h3 {
+  font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin-bottom: 0.4rem;
+}
+
+.channel-card .channel-desc { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.2rem; font-weight: 500; }
+.channel-card .qr-img { width: 180px; height: 180px; border-radius: 16px; object-fit: cover; margin: 0 auto 0.8rem; display: block; border: 3px solid #eee; }
+.channel-card .hint { font-size: 0.78rem; color: #bbb; font-weight: 600; }
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.footer .footer-mascot {
+  width: 40px;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .banner { height: 200px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+  .profile-header { flex-direction: column; align-items: center; text-align: center; }
+  .avatar { width: 90px; height: 90px; }
+  .fun-grid { grid-template-columns: 1fr 1fr; }
+  .container { padding: 0 0.8rem; }
+  .quote-block { padding: 1.8rem 1.2rem; }
+  .book-card { flex-direction: column; align-items: center; text-align: center; }
+  .book-cover { min-width: unset; }
+  .mascot-float { width: 48px; height: 48px; bottom: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Mascot (cute wave/star character) -->
+<svg class="mascot-float" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="42" fill="#58CC02" stroke="#46a302" stroke-width="4"/>
+  <circle cx="36" cy="42" r="6" fill="#fff"/>
+  <circle cx="64" cy="42" r="6" fill="#fff"/>
+  <circle cx="36" cy="43" r="3" fill="#3c3c3c"/>
+  <circle cx="64" cy="43" r="3" fill="#3c3c3c"/>
+  <ellipse cx="36" cy="43" rx="1.2" ry="1.2" fill="#fff"/>
+  <ellipse cx="64" cy="43" rx="1.2" ry="1.2" fill="#fff"/>
+  <path d="M 35 60 Q 50 72 65 60" fill="none" stroke="#3c3c3c" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="26" cy="55" r="5" fill="#FF86D0" opacity="0.5"/>
+  <circle cx="74" cy="55" r="5" fill="#FF86D0" opacity="0.5"/>
+  <path d="M 70 20 L 73 12 L 76 20" fill="var(--yellow)" stroke="#d4a800" stroke-width="1.5"/>
+  <path d="M 24 18 L 27 10 L 30 18" fill="var(--yellow)" stroke="#d4a800" stroke-width="1.5"/>
+</svg>
+
+<!-- Banner -->
+<div class="banner">
+  <img src="avatar.jpg" alt="宇汐">
+  <div class="banner-overlay"></div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <img class="avatar" src="avatar.jpg" alt="宇汐">
+    <div class="profile-name">
+      <h1>宇汐的个人说明书</h1>
+      <p class="subtitle">持续进化中的 AI 实践者 ✨</p>
+    </div>
+  </div>
+
+  <!-- 自我介绍 -->
+  <div class="section">
+    <h2 class="section-title">
+      <span class="icon icon-green">👋</span>
+      Hey！我是宇汐
+    </h2>
+    <ul class="identity-list">
+      <li>🚀｜<strong>AI 解决方案的野生实践者</strong>，热衷于把 AI 从实验室搬到真实业务里去</li>
+      <li>💎｜信条：技术最终要回答的问题不是"能做什么"，而是"值得为谁做"</li>
+      <li>👩‍💼｜工作上是 <strong>J 人</strong>（结构化拆解一切），生活里是 <strong>P 人</strong>（随性探索一切）</li>
+      <li>🎓｜港科大 + 法国国立民航大学双硕士，曾经的航空工程女孩，误入商业世界后再也没回头</li>
+      <li>🌀｜从安永咨询到阿里巴巴，每一次跳跃都是在「已知的好」和「可能更好」之间选了后者</li>
+      <li>🏙️｜西安姑娘，ENFJ，自带暖气的西北人</li>
+      <li>💬｜想聊 AI、职业选择、读书、或者什么都好——找我就对了～</li>
+    </ul>
+  </div>
+
+  <!-- 名言 -->
+  <div class="quote-block">
+    <p>
+      我一直相信数字，不管是方程还是逻辑都引导我们去思考<br>
+      但在追寻了一生之后我问自己——逻辑到底是什么？谁来决定原由？<br><br>
+      <strong>只有在爱的神秘方程式中，才能找到逻辑或理由</strong>
+    </p>
+    <div class="quote-source">—— 《美丽心灵》A Beautiful Mind</div>
+  </div>
+
+  <!-- 关键词 -->
+  <div class="section">
+    <h2 class="section-title">
+      <span class="icon icon-orange">⚡</span>
+      我的关键词
+    </h2>
+    <div class="fun-grid">
+      <div class="fun-card">
+        <div class="fun-emoji">🤖</div>
+        <div class="fun-value">AI 工作流</div>
+        <div class="fun-label">每天在琢磨的事</div>
+      </div>
+      <div class="fun-card">
+        <div class="fun-emoji">🏨</div>
+        <div class="fun-value">酒旅 × AI</div>
+        <div class="fun-label">深耕的行业</div>
+      </div>
+      <div class="fun-card">
+        <div class="fun-emoji">🧩</div>
+        <div class="fun-value">0 → 1</div>
+        <div class="fun-label">最让我兴奋的事</div>
+      </div>
+      <div class="fun-card">
+        <div class="fun-emoji">🗣️</div>
+        <div class="fun-value">ENFJ</div>
+        <div class="fun-label">性格标签</div>
+      </div>
+      <div class="fun-card">
+        <div class="fun-emoji">☕</div>
+        <div class="fun-value">深度对话</div>
+        <div class="fun-label">充电方式</div>
+      </div>
+      <div class="fun-card">
+        <div class="fun-emoji">✈️</div>
+        <div class="fun-value">跨文化</div>
+        <div class="fun-label">三语工作过</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 职业旅程 -->
+  <div class="section">
+    <h2 class="section-title">
+      <span class="icon icon-blue">🗺️</span>
+      走过的路
+    </h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2024 — Now</div>
+        <div class="timeline-role">行业解决方案（大客户）</div>
+        <div class="timeline-company">阿里巴巴</div>
+        <div class="timeline-desc">帮企业搞定 AI 从选型到落地的最后一公里</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2021 — 2024</div>
+        <div class="timeline-role">高级咨询师</div>
+        <div class="timeline-company">安永中国（EY）</div>
+        <div class="timeline-desc">陪不同行业的客户从"想清楚"到"做出来"，拆过芯片的流程也搞过零售的供应链</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2017 — 2019</div>
+        <div class="timeline-role">航空工程硕士（双学位）</div>
+        <div class="timeline-company">香港科技大学 + 法国 ENAC</div>
+        <div class="timeline-desc">学了一堆流体力学，最后发现我更想解决人的问题而不是飞机的</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 在读的书 -->
+  <div class="section">
+    <h2 class="section-title">
+      <span class="icon icon-purple">📖</span>
+      最近在读
+    </h2>
+    <div class="book-card">
+      <img class="book-cover" src="zarathustra-cover.png" alt="查拉图斯特拉如是说">
+      <div class="book-info">
+        <h4>查拉图斯特拉如是说</h4>
+        <p class="book-author">弗里德里希·尼采 (Friedrich Nietzsche)</p>
+        <p class="book-desc">
+          尼采最具文学性的哲学著作。借先知查拉图斯特拉之口，用寓言和诗歌探讨超人、永恒轮回与权力意志。不是"教你怎么活"，而是不断追问——你是否有勇气成为你自己？
+        </p>
+        <p class="book-feeling">"人是一根绳索，架在动物与超人之间——架在深渊之上。"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 能力圈 -->
+  <div class="section">
+    <h2 class="section-title">
+      <span class="icon icon-green">🏷️</span>
+      能力圈
+    </h2>
+    <div class="skill-tags">
+      <span class="skill-tag hot">AI Agent 编排</span>
+      <span class="skill-tag hot">大模型落地</span>
+      <span class="skill-tag">RAG 知识库</span>
+      <span class="skill-tag">Prompt Engineering</span>
+      <span class="skill-tag">行业方案设计</span>
+      <span class="skill-tag">CXO 对话</span>
+      <span class="skill-tag">酒旅行业</span>
+      <span class="skill-tag">零售/快消</span>
+      <span class="skill-tag">智能制造</span>
+      <span class="skill-tag">雅思 7.0</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">SCRUM</span>
+    </div>
+  </div>
+
+  <!-- 视频号 -->
+  <div class="section">
+    <h2 class="section-title">
+      <span class="icon icon-pink">📺</span>
+      我的视频号
+    </h2>
+    <div class="channel-card">
+      <h3>宇汐的频道</h3>
+      <p class="channel-desc">
+        AI 实战分享 · 跨界成长故事 · 偶尔聊聊人生<br>
+        一个从航空工程转行到 AI 的女生，记录每一次跃迁
+      </p>
+      <img class="qr-img" src="qrcode-video.jpg" alt="扫码关注视频号">
+      <p class="hint">📱 微信扫一扫，关注我的视频号</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <svg class="footer-mascot" width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="40" fill="#58CC02"/>
+      <circle cx="38" cy="44" r="5" fill="#fff"/>
+      <circle cx="62" cy="44" r="5" fill="#fff"/>
+      <circle cx="38" cy="45" r="2.5" fill="#3c3c3c"/>
+      <circle cx="62" cy="45" r="2.5" fill="#3c3c3c"/>
+      <path d="M 38 62 Q 50 70 62 62" fill="none" stroke="#3c3c3c" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <p>© 2026 宇汐 · Built with curiosity & courage</p>
+  </div>
+
+</div>
+
+<!-- Contact Dialog -->
+<div class="contact-overlay" id="contactOverlay" onclick="closeContact(event)">
+  <div class="contact-dialog">
+    <button class="close-btn" onclick="closeContact(event)">✕</button>
+    <svg class="dialog-mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="42" fill="#58CC02" stroke="#46a302" stroke-width="4"/>
+      <circle cx="36" cy="42" r="6" fill="#fff"/>
+      <circle cx="64" cy="42" r="6" fill="#fff"/>
+      <circle cx="36" cy="43" r="3" fill="#3c3c3c"/>
+      <circle cx="64" cy="43" r="3" fill="#3c3c3c"/>
+      <path d="M 35 60 Q 50 72 65 60" fill="none" stroke="#3c3c3c" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="26" cy="55" r="5" fill="#FF86D0" opacity="0.5"/>
+      <circle cx="74" cy="55" r="5" fill="#FF86D0" opacity="0.5"/>
+    </svg>
+    <h3>找我聊聊呀 👋</h3>
+    <div class="phone-number">134 7453 5530</div>
+    <p class="dialog-hint">微信同号，加我时备注来意～</p>
+  </div>
+</div>
+
+<script>
+const mascot = document.querySelector('.mascot-float');
+const overlay = document.getElementById('contactOverlay');
+
+mascot.addEventListener('click', () => {
+  overlay.classList.add('show');
+});
+
+function closeContact(e) {
+  if (e.target === overlay || e.target.classList.contains('close-btn')) {
+    overlay.classList.remove('show');
+  }
+}
+</script>
+
+</body>
+</html>
